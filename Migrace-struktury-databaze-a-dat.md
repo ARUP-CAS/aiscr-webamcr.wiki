@@ -5,4 +5,4 @@
 * Krome mikrace databaze se dela taky oprava dat a migrace hashu hesel (v chyby_dat.sql a encrypt_passwords.py)
 * Vystup migrace se prepisuje do logu migrce_all.log
 # Ladeni a debugovani migracnich skriptu
-* Na servru 30 lze migraci spustit z /var/lib/pgsql/aiscr-webamcr/migrace pod uzivatelem postgres (tady jsi lze taky doladit -> kazde spusteni vychazi z databaze prod_zaloha_backup, takze ho lze poustet reprodukovane/opakovane)
+* Na servru 30 lze migraci spustit z /var/lib/pgsql/aiscr-webamcr/migrace pod uzivatelem postgres (kazde spusteni vychazi z databaze prod_zaloha_backup, takze ho lze poustet reprodukovane/opakovane)
