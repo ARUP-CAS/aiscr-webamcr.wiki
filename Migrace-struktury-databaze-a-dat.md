@@ -4,5 +4,5 @@
 * Skript je nastaven aby migroval databazi prod_zaloha_backup do nove databaze prod_zaloha (databaze prod_zaloha_backup musi existovat a musi obsahovat data v puvodni strukture produkce)
 * Krome mikrace databaze se dela taky oprava dat a migrace hashu hesel (v chyby_dat.sql a encrypt_passwords.py)
 * Vystup migrace se prepisuje do logu migrce_all.log
-# Ladeni a debugovani migracnich skriptu
+# Ladeni a debugovani migracnich skriptu:
 * Na servru 30 lze migraci spustit z /var/lib/pgsql/aiscr-webamcr/migrace pod uzivatelem postgres (kazde spusteni vychazi z databaze prod_zaloha_backup, takze ho lze poustet reprodukovane/opakovane)
