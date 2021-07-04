@@ -3,7 +3,7 @@
 ## Technologie:
 * Docker
 * Docker-compose
-* Django
+* Python
 * GDAL
 * pre-commit
 
