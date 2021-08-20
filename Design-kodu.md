@@ -11,15 +11,18 @@
 Webová aplikace aiscr-webamcr je založena na frameworku Django.
 
 ## Architektura Django
-Webova aplikace využívá síťovou architekturu klient-server.
-![Architektura](https://djangobook.com/wp-content/uploads/mtv_drawing2_new.png)
+Webová aplikace v Djangu využívá síťovou architekturu klient-server.
 
-Ze schematu je videt, ze django aplikace je založené na upravené MVC softwarové architektuře, kde 
-1. Django Templates - poskytují system šablon pro vizualizaci
-1. View Logic - reprezentuje nahledy (v klasickem MVC odpovidajici kontroleru) na straně serveru
-1. App Logic - reprezentuje zbytek aplikační logiky
-1. Models - reprezentují nástroje pro přístup k datům
-1. Database - reprezentuje datové sady včetně databazového systemu, v kterém jsou data uložena (v našem případě Postgresql)
+![Architektura](https://djangobook.com/wp-content/uploads/mtv_drawing1_new.png)
+
+![](https://djangobook.com/wp-content/uploads/MTV-Diagram.png)
+
+Ze schematu je vidět, že Django aplikace je založená na softwarové architektuře Model-View-Template, kde
+* Template - reprezentuje vizualizaci.
+* View - náhledy (v klasickem MVC odpovidajici kontroleru)
+* Model - umožňuje přístup k datům a operace nad daty
+
+* Database - reprezentuje datové sady včetně databazového systemu, v kterém jsou data uložena (v našem případě Postgresql)
 
 
 
@@ -30,6 +33,16 @@ Django webová aplikace je strukturováná jako Django Projekt. Django Projekt s
 
 # Django Applikace
 Django Applikace je python package (balíček), který se stará o specifickou funkcionalitu webové aplikace.
+
+Složka balíčku reprezentující Django aplikace ma následující strukturu:
+* migrations/ - složka obsahující migrace/změny v databázi
+* tests/ - složka obsahující skripty s testy
+* \_\_init\_\_.py - soubor označující složku tvořící python balíček
+* admin.py - modul kde jsou registrovany modely používané Django aplikací.
+* apps.py - modul obsahující konfigurační třídu nazvanou podle Django aplikace (obodobny pro všechny třídy)
+* models.py - modul obsahující modely používané aplikací
+* tests.py - modul obsahující procedury spouštěné během testování aplikace
+* views.py - modul obsahující náhledy (view) pro aplikaci
 
 ## Webová aplikace/Django projekt aiscr-webamcr je strukturovan do nasledujicich apps:
 
@@ -49,3 +62,7 @@ Django Applikace je python package (balíček), který se stará o specifickou f
 1. pas - samostatne nalezy a spoluprace
 1. komponenta
 1. dj - dokumentacni jednotka
+
+## Struktura app
+
+Django Aplikace je package 
