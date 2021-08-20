@@ -26,12 +26,12 @@ Ze schematu je vidět, že Django aplikace je založená na softwarové architek
 
 
 
-# Django Projekt
+## Django Projekt
 
 Django webová aplikace je strukturováná jako Django Projekt. Django Projekt se skládá z jedné či více Django applikacích (apps).
 ![](https://djangobook.com/wp-content/uploads/structure_drawing1_new.png)
 
-# Django Applikace
+## Django Applikace
 Django Applikace je python package (balíček), který se stará o specifickou funkcionalitu webové aplikace.
 
 Složka balíčku reprezentující Django aplikace ma následující strukturu:
@@ -44,7 +44,8 @@ Složka balíčku reprezentující Django aplikace ma následující strukturu:
 * tests.py - modul obsahující procedury spouštěné během testování aplikace
 * views.py - modul obsahující náhledy (view) pro aplikaci
 
-## Webová aplikace/Django projekt aiscr-webamcr je strukturovan do nasledujicich apps:
+## Django aplikace pro aiscr-webamcr
+Webová aplikace/Django projekt aiscr-webamcr je strukturovan do nasledujicich apps:
 
 1. core - spolecna funkcionalita pro vsechny casti
 1. ez - externi zdroj
@@ -62,7 +63,3 @@ Složka balíčku reprezentující Django aplikace ma následující strukturu:
 1. pas - samostatne nalezy a spoluprace
 1. komponenta
 1. dj - dokumentacni jednotka
-
-## Struktura app
-
-Django Aplikace je package 
