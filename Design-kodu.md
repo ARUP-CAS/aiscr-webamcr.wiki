@@ -6,7 +6,32 @@
 
 # Kod:
 
-## Aplikace je strukturovana do nasledujicich apps:
+# Django Framework
+
+Webová aplikace aiscr-webamcr je založena na frameworku Django.
+
+## Architektura Django
+Webova aplikace využívá síťovou architekturu klient-server.
+![Architektura](https://djangobook.com/wp-content/uploads/mtv_drawing2_new.png)
+
+Ze schematu je videt, ze django aplikace je založené na upravené MVC softwarové architektuře, kde 
+1. Django Templates - poskytují system šablon pro vizualizaci
+1. View Logic - reprezentuje nahledy (v klasickem MVC odpovidajici kontroleru) na straně serveru
+1. App Logic - reprezentuje zbytek aplikační logiky
+1. Models - reprezentují nástroje pro přístup k datům
+1. Database - reprezentuje datové sady včetně databazového systemu, v kterém jsou data uložena (v našem případě Postgresql)
+
+
+
+# Django Projekt
+
+Django webová aplikace je strukturováná jako Django Projekt. Django Projekt se skládá z jedné či více Django applikacích (apps).
+![](https://djangobook.com/wp-content/uploads/structure_drawing1_new.png)
+
+# Django Applikace
+Django Applikace je python package (balíček), který se stará o specifickou funkcionalitu webové aplikace.
+
+## Webová aplikace/Django projekt aiscr-webamcr je strukturovan do nasledujicich apps:
 
 1. core - spolecna funkcionalita pro vsechny casti
 1. ez - externi zdroj
