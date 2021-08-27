@@ -31,7 +31,7 @@ Ze schematu je vidět, že Django aplikace je založená na softwarové architek
 Django webová aplikace je strukturováná jako Django Projekt. Django Projekt se skládá z jedné či více Django applikacích (apps).
 ![](https://djangobook.com/wp-content/uploads/structure_drawing1_new.png)
 
-## Django Applikace
+## Django Aplikace
 Django Applikace je python package (balíček), který se stará o specifickou funkcionalitu webové aplikace.
 
 Složka balíčku reprezentující Django aplikace ma následující strukturu:
