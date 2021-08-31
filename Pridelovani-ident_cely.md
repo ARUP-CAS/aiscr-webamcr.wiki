@@ -30,3 +30,52 @@ Kazdy zaznam ma prideleny ident_cely na zaklade svojej logiky.
 * Priklad: "DD-2021-00034"
 * Pri prekroceni maxima cisla sekvence (99999) se vrati uzivateli na web chybova hlaska
 * Kod: `webclient/dokumenty/models.py/set_permanent_ident_cely`
+# Cast Dokumentu
+* Prideluje sa pre casti dokumentu
+* Logika slozeni je: ident_cely dokumentu + "-D" + poradove cislo casti per dokument doplnene na 3 cislice nulami
+* Priklad: "DD-2021-00034-D-001"
+* Pri prekroceni maxima casti u dokumentu (999) sa zobrazi chybova hlaska na webe
+* Kod: `webclient/core/ident_cely.py/get_cast_dokumentu_ident`
+# Dokumentacni jednotka
+* Prideluje sa pre dokumentacnu jednotku archeologickeho zaznamu
+* Logika slozeni je: ident_cely arch zaznamu + "-D" + poradove cislo DJ per arch zaznam doplnene na 2 cislice nulami
+* Priklad: "M-2021-00034A-D-001"
+* Pri prekroceni maxima DJ u arch zaznamu (99) sa zobrazi chybova hlaska na webe
+* Kod: `webclient/core/ident_cely.py/get_dj_ident`
+# Komponenta dokumentacni jednotky
+* Prideluje sa pre komponentu dokumentacni jednotky
+* Logika slozeni je: ident_cely arch zaznamu + "-K" + poradove cislo komponenty per arch zaznam (pod DJ) doplnene na 3 cislice nulami
+* Priklad: "M-2021-00034A-K-001"
+* Pri prekroceni maxima komponent u arch zaznamu pod DJ (999) sa zobrazi chybova hlaska na webe
+* Kod: `webclient/core/ident_cely.py/get_komponenta_ident`
+# Komponenta dokumentacni casti
+* Prideluje sa pre komponentu dokumentacni casti
+* Logika slozeni je: ident_cely dokumentu + "-K" + poradove cislo komponenty per arch zaznam (pod DJ) doplnene na 3 cislice nulami
+* Priklad: "M-2021-00034A-K-001"
+* Pri prekroceni maxima komponent u dokumentu (999) sa zobrazi chybova hlaska na webe
+* Kod: `webclient/core/ident_cely.py/get_dokument_komponenta_ident`
+# Pian
+## Docasny ident
+* Prideluje sa pre vytvorene piany
+* Logika slozeni je: "N-" + cislo zm50 (bez "-") + "-" + 6 mistne cislo (nejvyssi cislo pro zm50)
+* Priklad: "N-1224-001234"
+* Pri prekroceni maxima pian pre dane zm50 (999999) sa zobrazi chybova hlaska na webe
+* Kod: `webclient/core/ident_cely.py/get_temporary_pian_ident`
+## Permanentny ident
+* Prideluje sa pre potvrdene piany
+* Logika slozeni je: "P-" + cislo zm50 (bez "-") + "-" + cislo sekvence z tabulky 'pian_sekvence' (podle zm50 a katastru) doplnene na 6 cisel nulami
+* Priklad: "P-1224-100321"
+* Pri prekroceni maxima cisla sekvence (999999) se vrati uzivateli na web chybova hlaska
+* Kod: `webclient/pian/models.py/set_permanent_ident_cely`
+# Samostatny nalez
+* Prideluje sa pre samostatny nalez
+* Logika slozeni je: ident_cely projektu + "-N" + poradove cislo SN per projekt doplnene na 5 cislice nulami
+* Priklad: "M-2021-00034A-N-00001"
+* Pri prekroceni maxima SN u projektu (99999) sa zobrazi chybova hlaska na webe
+* Kod: `webclient/core/ident_cely.py/get_sn_ident`
+# ADB
+* Prideluje sa pre ADB
+* Logika slozeni je: "ADB-" + mapno pre sm5 + "-" + cislo sekvence z tabulky 'adb_sekvence' (podle kladysm5) doplnene na 6 cisel nulami
+* Priklad: "ADB-PRAH43-000012"
+* Pri prekroceni maxima SN u projektu (999999) sa zobrazi chybova hlaska na webe
+* Kod: `webclient/core/ident_cely.py/get_adb_ident`
