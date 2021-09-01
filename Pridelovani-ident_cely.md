@@ -20,20 +20,20 @@ Kazdy zaznam ma prideleny ident_cely na zaklade svojej logiky.
 # Dokument
 ## Docasny ident
 * Prideluje sa pre vytvorene dokumenty a 3D modely
-* Logika slozeni je: "X-" + region (M alebo C) + "-" + rada (TX/DD/3D) + "-" + rok + "-" + 5 mistne cislo (nejvyssi cislo pro region, radu a rok z dokumentu)
-* Priklad: "X-M-TX-2021-00034"
+* Logika slozeni je: "X-" + region (M alebo C) + "-" + rada (TX/DD/3D) + "-" + rok + 5 mistne cislo (nejvyssi cislo pro region, radu a rok z dokumentu)
+* Priklad: "X-M-TX-202100034"
 * Pri prekroceni maxima dokumentov pre dany region,radu a tok (99999) sa zobrazi chybova hlaska na webe
 * Kod: `webclient/core/ident_cely.py/get_temp_dokument_ident`
 ## Permanentny ident
 * Prideluje sa pre dokumenty pri archivaci
-* Logika slozeni je: rada (TX/DD/3D) + "-" + rok + "-" + cislo sekvence z tabulky 'dokument_sekvence' doplnene na 5 cisel nulami
-* Priklad: "DD-2021-00034"
+* Logika slozeni je: region- (M/C) + rada (TX/DD/3D) + "-" + rok + cislo sekvence z tabulky 'dokument_sekvence' doplnene na 5 cisel nulami
+* Priklad: "M-DD-202100034"
 * Pri prekroceni maxima cisla sekvence (99999) se vrati uzivateli na web chybova hlaska
 * Kod: `webclient/dokumenty/models.py/set_permanent_ident_cely`
 # Cast Dokumentu
 * Prideluje sa pre casti dokumentu
 * Logika slozeni je: ident_cely dokumentu + "-D" + poradove cislo casti per dokument doplnene na 3 cislice nulami
-* Priklad: "DD-2021-00034-D-001"
+* Priklad: "M-DD-202100034-D-001"
 * Pri prekroceni maxima casti u dokumentu (999) sa zobrazi chybova hlaska na webe
 * Kod: `webclient/core/ident_cely.py/get_cast_dokumentu_ident`
 # Dokumentacni jednotka
@@ -51,7 +51,7 @@ Kazdy zaznam ma prideleny ident_cely na zaklade svojej logiky.
 # Komponenta dokumentacni casti
 * Prideluje sa pre komponentu dokumentacni casti
 * Logika slozeni je: ident_cely dokumentu + "-K" + poradove cislo komponenty per arch zaznam (pod DJ) doplnene na 3 cislice nulami
-* Priklad: "M-2021-00034A-K-001"
+* Priklad: "M-DD-202100034-K-001"
 * Pri prekroceni maxima komponent u dokumentu (999) sa zobrazi chybova hlaska na webe
 * Kod: `webclient/core/ident_cely.py/get_dokument_komponenta_ident`
 # Pian
@@ -70,7 +70,7 @@ Kazdy zaznam ma prideleny ident_cely na zaklade svojej logiky.
 # Samostatny nalez
 * Prideluje sa pre samostatny nalez
 * Logika slozeni je: ident_cely projektu + "-N" + poradove cislo SN per projekt doplnene na 5 cislice nulami
-* Priklad: "M-2021-00034A-N-00001"
+* Priklad: "M-202100034A-N-00001"
 * Pri prekroceni maxima SN u projektu (99999) sa zobrazi chybova hlaska na webe
 * Kod: `webclient/core/ident_cely.py/get_sn_ident`
 # ADB
