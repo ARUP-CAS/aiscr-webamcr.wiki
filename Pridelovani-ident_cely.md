@@ -6,7 +6,7 @@ Kazdy zaznam ma prideleny ident_cely na zaklade svojej logiky.
 * Priklad: "X-M-000001234"
 * Kod: `webclient/core/ident_cely.py/get_temporary_project_ident`
 ## Permanentny ident
-* Prideluje sa pre projekty vytvorene prihlasenymi uzivateli AMCR a pri archivaci projektu (ak projekt uz nema permanentny ident)
+* Prideluje sa pre projekty vytvorene prihlasenymi uzivateli AMCR a pri schvaleni projektu (ak projekt uz nema permanentny ident)
 * Logika slozeni je: region (M alebo C) + "-" + rok + "-" + cislo sekvence z tabulky 'projekt_sekvence' doplnene na 5 cisel nulami
 * Priklad: "M-2021-00034"
 * Pri prekroceni maxima cisla sekvence (99999) se vrati uzivateli na web chybova hlaska
