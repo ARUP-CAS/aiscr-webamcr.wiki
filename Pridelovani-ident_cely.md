@@ -7,14 +7,14 @@ Kazdy zaznam ma prideleny ident_cely na zaklade svojej logiky.
 * Kod: `webclient/core/ident_cely.py/get_temporary_project_ident`
 ## Permanentny ident
 * Prideluje sa pre projekty vytvorene prihlasenymi uzivateli AMCR a pri schvaleni projektu (ak projekt uz nema permanentny ident)
-* Logika slozeni je: region (M alebo C) + "-" + rok + "-" + cislo sekvence z tabulky 'projekt_sekvence' doplnene na 5 cisel nulami
-* Priklad: "M-2021-00034"
+* Logika slozeni je: region (M alebo C) + "-" + rok + cislo sekvence z tabulky 'projekt_sekvence' doplnene na 5 cisel nulami
+* Priklad: "M-202100034"
 * Pri prekroceni maxima cisla sekvence (99999) se vrati uzivateli na web chybova hlaska
 * Kod: `webclient/projekt/models.py/set_permanent_ident_cely`
 # Projekt akcia
 * Prideluje sa pre projektove archeologicke zaznamy
 * Logika slozeni je: ident_cely projektu + pismeno abecedy v postupnosti od A po Z
-* Priklad: "M-2021-00034A"
+* Priklad: "M-202100034A"
 * Pri prekroceni maxima akcii u projektu (26) sa zobrazi chybova hlaska na webe
 * Kod: `webclient/core/ident_cely.py/get_project_event_ident`
 # Dokument
@@ -39,13 +39,13 @@ Kazdy zaznam ma prideleny ident_cely na zaklade svojej logiky.
 # Dokumentacni jednotka
 * Prideluje sa pre dokumentacnu jednotku archeologickeho zaznamu
 * Logika slozeni je: ident_cely arch zaznamu + "-D" + poradove cislo DJ per arch zaznam doplnene na 2 cislice nulami
-* Priklad: "M-2021-00034A-D-001"
+* Priklad: "M-202100034A-D-001"
 * Pri prekroceni maxima DJ u arch zaznamu (99) sa zobrazi chybova hlaska na webe
 * Kod: `webclient/core/ident_cely.py/get_dj_ident`
 # Komponenta dokumentacni jednotky
 * Prideluje sa pre komponentu dokumentacni jednotky
 * Logika slozeni je: ident_cely arch zaznamu + "-K" + poradove cislo komponenty per arch zaznam (pod DJ) doplnene na 3 cislice nulami
-* Priklad: "M-2021-00034A-K-001"
+* Priklad: "M-202100034A-K-001"
 * Pri prekroceni maxima komponent u arch zaznamu pod DJ (999) sa zobrazi chybova hlaska na webe
 * Kod: `webclient/core/ident_cely.py/get_komponenta_ident`
 # Komponenta dokumentacni casti
