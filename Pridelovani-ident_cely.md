@@ -25,7 +25,7 @@ Kazdy zaznam ma prideleny ident_cely na zaklade svojej logiky.
 * Pri prekroceni maxima dokumentov pre dany region,radu a tok (99999) sa zobrazi chybova hlaska na webe
 * Kod: `webclient/core/ident_cely.py/get_temp_dokument_ident`
 ## Permanentny ident
-* Prideluje sa pre dokumenty pri archivaci
+* Prideluje sa pre dokumenty pri archivaci. astavy sa i pro casti a komponenty
 * Logika slozeni je: region- (M/C) + rada (TX/DD/3D) + "-" + rok + cislo sekvence z tabulky 'dokument_sekvence' doplnene na 5 cisel nulami
 * Priklad: "M-DD-202100034"
 * Pri prekroceni maxima cisla sekvence (99999) se vrati uzivateli na web chybova hlaska
@@ -33,19 +33,19 @@ Kazdy zaznam ma prideleny ident_cely na zaklade svojej logiky.
 # Cast Dokumentu
 * Prideluje sa pre casti dokumentu
 * Logika slozeni je: ident_cely dokumentu + "-D" + poradove cislo casti per dokument doplnene na 3 cislice nulami
-* Priklad: "M-DD-202100034-D-001"
+* Priklad: "M-DD-202100034-D001"
 * Pri prekroceni maxima casti u dokumentu (999) sa zobrazi chybova hlaska na webe
 * Kod: `webclient/core/ident_cely.py/get_cast_dokumentu_ident`
 # Dokumentacni jednotka
 * Prideluje sa pre dokumentacnu jednotku archeologickeho zaznamu
 * Logika slozeni je: ident_cely arch zaznamu + "-D" + poradove cislo DJ per arch zaznam doplnene na 2 cislice nulami
-* Priklad: "M-202100034A-D-001"
+* Priklad: "M-202100034A-D001"
 * Pri prekroceni maxima DJ u arch zaznamu (99) sa zobrazi chybova hlaska na webe
 * Kod: `webclient/core/ident_cely.py/get_dj_ident`
 # Komponenta dokumentacni jednotky
 * Prideluje sa pre komponentu dokumentacni jednotky
 * Logika slozeni je: ident_cely arch zaznamu + "-K" + poradove cislo komponenty per arch zaznam (pod DJ) doplnene na 3 cislice nulami
-* Priklad: "M-202100034A-K-001"
+* Priklad: "M-202100034A-K001"
 * Pri prekroceni maxima komponent u arch zaznamu pod DJ (999) sa zobrazi chybova hlaska na webe
 * Kod: `webclient/core/ident_cely.py/get_komponenta_ident`
 # Komponenta dokumentacni casti
@@ -70,7 +70,7 @@ Kazdy zaznam ma prideleny ident_cely na zaklade svojej logiky.
 # Samostatny nalez
 * Prideluje sa pre samostatny nalez
 * Logika slozeni je: ident_cely projektu + "-N" + poradove cislo SN per projekt doplnene na 5 cislice nulami
-* Priklad: "M-202100034A-N-00001"
+* Priklad: "M-202100034A-N00001"
 * Pri prekroceni maxima SN u projektu (99999) sa zobrazi chybova hlaska na webe
 * Kod: `webclient/core/ident_cely.py/get_sn_ident`
 # ADB
@@ -79,3 +79,9 @@ Kazdy zaznam ma prideleny ident_cely na zaklade svojej logiky.
 * Priklad: "ADB-PRAH43-000012"
 * Pri prekroceni maxima SN u projektu (999999) sa zobrazi chybova hlaska na webe
 * Kod: `webclient/core/ident_cely.py/get_adb_ident`
+# Vyskove body
+* Prideluje sa pre Vyskovy bod 
+* Logika slozeni je: ident_cely ADB + "-V" + poradove cislo vyskoveho bodu per ADB doplnene na 4 cislice nulami
+* Priklad: "ADB-PRAH43-000012-V0001"
+* Pri prekroceni maxima VB u adb (9999) sa zobrazi chybova hlaska na webe
+* Kod: `webclient/adb/models.py/get_vyskovy_bod`
