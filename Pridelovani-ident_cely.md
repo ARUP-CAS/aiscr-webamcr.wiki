@@ -48,10 +48,10 @@ Kazdy zaznam ma prideleny ident_cely na zaklade svojej logiky.
 * Priklad: "M-202100034A-K001"
 * Pri prekroceni maxima komponent u arch zaznamu pod DJ (999) sa zobrazi chybova hlaska na webe
 * Kod: `webclient/core/ident_cely.py/get_komponenta_ident`
-# Komponenta dokumentacni casti
-* Prideluje sa pre komponentu dokumentacni casti
+# Komponenta dokumentu
+* Prideluje sa pre komponentu dokumentu
 * Logika slozeni je: ident_cely dokumentu + "-K" + poradove cislo komponenty per arch zaznam (pod DJ) doplnene na 3 cislice nulami
-* Priklad: "M-DD-202100034-K-001"
+* Priklad: "M-DD-202100034-K001"
 * Pri prekroceni maxima komponent u dokumentu (999) sa zobrazi chybova hlaska na webe
 * Kod: `webclient/core/ident_cely.py/get_dokument_komponenta_ident`
 # Pian
