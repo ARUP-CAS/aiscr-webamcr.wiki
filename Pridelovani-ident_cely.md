@@ -39,7 +39,7 @@ Kazdy zaznam ma prideleny ident_cely na zaklade svojej logiky.
 # Dokumentacni jednotka
 * Prideluje sa pre dokumentacnu jednotku archeologickeho zaznamu
 * Logika slozeni je: ident_cely arch zaznamu + "-D" + poradove cislo DJ per arch zaznam doplnene na 2 cislice nulami
-* Priklad: "M-202100034A-D001"
+* Priklad: "M-202100034A-D01"
 * Pri prekroceni maxima DJ u arch zaznamu (99) sa zobrazi chybova hlaska na webe
 * Kod: `webclient/core/ident_cely.py/get_dj_ident`
 # Komponenta dokumentacni jednotky
