@@ -1,0 +1,39 @@
+* Administrace se nacházi na url /admin.
+* Obsahuje 6 položek:
+1. Skupiny
+2. Heslar
+3. Historie vazby
+4. Historie
+5. Oznamovatele
+6. Users
+
+## Skupiny
+- Obsahují hlavní role, které múžou být přirazeny uživately
+
+## Heslar
+- obsahují data z DB tabulky `heslar`
+- list sa zobrazuje jako seznam tvořen sloupcem `heslo`
+- každý záznam je možné upravit/smazat. Nebo je možné přidat nový záznam
+
+## Historie vazby
+- obsahují data z DB tabulky `historie_vazby`
+- list sa zobrazuje jako seznam tvořen sloupcem `id` a v závorce `typ_vazby`
+- každý záznam je možné upravit/smazat. Nebo je možné přidat nový záznam
+
+## Historie
+- obsahují data z DB tabulky `historie`
+- list sa zobrazuje jako seznam tvořen sloupcemi `uzivatel` (FK do tabulky Users), `datum_zmeny`, `typ_zmeny`, `poznamka`, `vazba` (FK do tabulky historie_vazby)
+- každý záznam je možné upravit/smazat. Nebo je možné přidat nový záznam
+
+## Oznamovatele
+- obsahují data z DB tabulky `oznamovatel`
+- list sa zobrazuje jako seznam tvořen sloupcemi `email`, `adresa`, `odpovedna_osoba`, `oznamovatel`, `telefon`
+- každý záznam je možné upravit/smazat. Nebo je možné přidat nový záznam
+
+## Users
+- obsahují data z DB tabulky `auth_user`
+- list sa zobrazuje jako seznam tvořen sloupcemi `email`, `is_staff`, `is_active`, `organizace`, `ident_cely`
+- na listu je možné filtrovat podle `is_staff`, `is_active`, `organizace`
+- záznamy jsou seřazeny podle pole `email`
+- je možné vyhledávaní fulltext v poli `email`
+- každý záznam je možné upravit/smazat. Nebo je možné přidat nový záznam
