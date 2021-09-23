@@ -32,8 +32,10 @@
 
 ## Users
 - obsahují data z DB tabulky `auth_user`
-- list sa zobrazuje jako seznam tvořen sloupcemi `email`, `is_staff`, `is_active`, `organizace`, `ident_cely`
+- list sa zobrazuje jako seznam tvořen sloupci `email`, `is_staff`, `is_active`, `organizace`, `ident_cely`
 - na listu je možné filtrovat podle `is_staff`, `is_active`, `organizace`
 - záznamy jsou seřazeny podle pole `email`
 - je možné vyhledávaní fulltext v poli `email`
 - každý záznam je možné upravit/smazat. Nebo je možné přidat nový záznam
+- hodnota `is_staff` určuje, zda má uživatel přístup do administrátorského rozhraní
+- hodnota `is_active` se změní na `True` poté, co proběhne potvrzení e-mailové adresy
