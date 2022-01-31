@@ -1,5 +1,12 @@
 Oprávnění využívá model `Opravneni` a `KonkretniOpravneni` a umožňuje řídit přístup k pohledům a záznamům.
 
+`Vlastnik`
+* akce či dokumentu (a jejích potomků) = uživatel, který zapsal záznam
+* projektu = nepoužívá se
+
+`Stejná organizace`
+* u projektu a podřízených DT (vč. akcí a dokumentů; jinde se nepoužívá) = uživatel (archeolog) s totožnou organizací, jako je v poli projekt.organizace
+
 V Modelu `Opravneni` se nastavuje adresa a role pro kterou se použije pak konkrétní opravnení:
 * `role` - uživatelská role, pro kterou je oprávnění nastaveno.
 * `adresa_v_aplikaci` - adresa v aplikaci v urls začínajíci s `/`, napríklad `/projekt/zrusit/<str:ident_cely>`.
