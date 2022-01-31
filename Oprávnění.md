@@ -1,10 +1,10 @@
 Oprávnění využívá model `Opravneni` a `KonkretniOpravneni` a umožňuje řídit přístup k pohledům a záznamům.
 
-`Vlastnik`
+**Vlastník**
 * akce či dokumentu (a jejích potomků) = uživatel, který zapsal záznam
 * projektu = nepoužívá se
 
-`Stejná organizace`
+**Stejná organizace**
 * u projektu a podřízených DT (vč. akcí a dokumentů; jinde se nepoužívá) = uživatel (archeolog) s totožnou organizací, jako je v poli projekt.organizace
 
 V Modelu `Opravneni` se nastavuje adresa a role pro kterou se použije pak konkrétní opravnení:
