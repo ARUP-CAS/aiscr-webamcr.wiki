@@ -6,6 +6,7 @@
 4. Historie
 5. Oznamovatele
 6. Users
+7. Rosetta (Tralsations)
 
 ## Skupiny
 - Obsahují hlavní role, které múžou být přirazeny uživately
@@ -39,3 +40,9 @@
 - každý záznam je možné upravit/smazat. Nebo je možné přidat nový záznam
 - hodnota `is_staff` určuje, zda má uživatel přístup do administrátorského rozhraní
 - hodnota `is_active` se změní na `True` poté, co proběhne potvrzení e-mailové adresy
+
+## Rosetta (Translations)
+- obsahuje preklik do části aplikace kde je možné delat překlady aplikace
+- část aplikace obsahuje 1 soubor pro každý jazyk aplikace
+- po kliknutí na soubor jazyku se zobrazí editovací tabulka v který je možné editovat preklad
+- po uložení prekladu se automaticky pregenurujou soubory pro překlad, které používa aplikace
