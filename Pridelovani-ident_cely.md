@@ -20,7 +20,7 @@ Kazdy zaznam ma prideleny ident_cely na zaklade svojej logiky.
 # Dokument
 ## Docasny ident
 * Prideluje sa pre vytvorene dokumenty a 3D modely
-* Logika slozeni je: "X-" + region (M alebo C) + "-" + rada (TX/DD/3D) + "-" + rok + 5 mistne cislo (nejvyssi cislo pro region, radu a rok z dokumentu)
+* Logika slozeni je: "X-" + region (M alebo C) + "-" + rada (TX/DD/3D) + "-" + rok + 5 mistne cislo (první volné cislo pro region, radu a rok z dokumentu)
 * Priklad: "X-M-TX-202100034"
 * Pri prekroceni maxima dokumentov pre dany region,radu a tok (99999) sa zobrazi chybova hlaska na webe
 * Kod: `webclient/core/ident_cely.py/get_temp_dokument_ident`
