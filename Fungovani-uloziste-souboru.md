@@ -11,7 +11,7 @@ Kde <containter_name> je jmeno docker kontejneru aplikace.
    * application/pdf
 3. "nahrat-soubor/projekt/"
    * image/*
-   * ".zip
+   * .zip
    * .ZIP
    * .rar
    * .RAR
