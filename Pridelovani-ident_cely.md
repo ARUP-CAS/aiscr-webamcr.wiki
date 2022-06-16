@@ -57,7 +57,7 @@ Kazdy zaznam ma prideleny ident_cely na zaklade svojej logiky.
 # Pian
 ## Docasny ident
 * Prideluje sa pre vytvorene piany
-* Logika slozeni je: "N-" + cislo zm50 (bez "-") + "-" + 6 mistne cislo (nejvyssi cislo pro zm50)
+* Logika slozeni je: "N-" + cislo zm50 (bez "-") + "-" + 6 mistne cislo (první volné číslo pro zm50)
 * Priklad: "N-1224-001234"
 * Pri prekroceni maxima pian pre dane zm50 (999999) sa zobrazi chybova hlaska na webe
 * Kod: `webclient/core/ident_cely.py/get_temporary_pian_ident`
