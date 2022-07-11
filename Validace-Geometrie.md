@@ -6,12 +6,16 @@
 1. Multipart feature nesmí být nikdy ze vstupu
 
 ## Implementace
-1. Geometrie je na server AMČR posílán ve formátu e OGC Well-Known text "WKT"
-1. Nejprve je určen typ geometrie: "MULTI", "POINT", "LINIE","POLYGON"
+1. Geometrie je na server AMČR posílán ve formátu e OGC Well-Known text "WKT" [link](https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry)
+1. Nejprve je určen **pomocný typ** geometrie: "MULTI", "POINT", "LINIE","POLYGON"
 1. Pak je převedena [ST_GeomFromText](https://postgis.net/docs/ST_GeomFromText.html) WKT na interní formát Postgisu nad kterým je definováno SQL/MM API pro rychlou práci 
 1. Pokud dojde k chybě v převodu je propagována chyba "Parse error" (Pro AMČR prakticky pouze případy, kdy má geometrie málo nebo hodně souřadnic v rámci libovolného bodu)
-1. Proveden test validity geometrie, pokud není validní tak je propagována chyba "Not Valid" (Pro AMČR prakticky pouze případy, kdy se geometrie protíná)
-1 . Test zda je geometrie dle ["Simple feature specifikace"](https://postgis.net/docs/ST_IsSimple.html) (Pro AMČR prakticky pouze případy,kdy se geometrie protíná
+1. Proveden test validity geometrie, pokud není validní tak je propagována chyba "Not Valid" (Pro AMČR prakticky pouze případy, kdy polygon nemá  min. 3 vertexy (4 body) nebo první a poslední bod není stejný)
+1 . Test zda je geometrie dle ["Simple feature specifikace"](https://postgis.net/docs/ST_IsSimple.html) (Pro AMČR prakticky pouze případy,kdy se geometrie protíná)
+1. Test [počtu geometrií](ST_NumGeometries) na vstupu, pokud je na vstupu Kolekce nebo jiná Multi-geometrie je vrácena chyba "Geometry is multipart"
+1. Pokud je **pomocný typ** "LINIE" je provedena kontrola min. vzdálenosti dvou po sobě jdoucích bodů pro celou linii
+1. Pokud je **pomocný typ** "POLYGON" pak je provedena kontrola min. vzdálenosti pro každou samostatnou linii polygonu (vnitřní/vnější obálka)
+1. Pokud geometrie neobsahuje zádné víše uvedené  chyby je prohlášena za validní
 
 ## Sada testů/příkladů pro validaci geometrie
 ### Validace přesnosti zadaných bodů
