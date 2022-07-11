@@ -1,10 +1,4 @@
 # Validace geometrie
-##Požadavky na validaci geometrie
-
-
-
-
-##Implementace
 
 ## Sada testů/příkladů pro validaci geometrie
 ### Validace přesnosti zadaných bodů
