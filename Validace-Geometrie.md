@@ -1,18 +1,54 @@
 # Validace geometrie
 
-`
+
+## Sada testů/příkladů pro validaci geometrie
+### Validace přesnosti zadaných bodů
+* Pro geometrii S-JTSK se uvažuje minimálně 0.3m polohového vzdálenosti mezi dvěmy po sobě jdoucími body  
+* Pro geometrii WGS-84 se uvažuje minimálně 0.000001° polohového vzdálenosti mezi dvěmy po sobě jdoucími body  
+**Chyba typu "Min. length of line excessed" je použita pokud je vzdálenost mezi libovolnými dvěma po sobě jdoucími body menší**
+
+### Validace Bodu
+* Samostatný bod je vždy validní
+* Pokud bod nemá zadanou geometrii, pak je bod vždy nevalidní a dochází k chybě "Parse-error"
+* Pokud bod má více než 3 souřadnice, pak je bod vždy nevalidní a dochází k chybě "Parse-error"
+* Pokud bod má práznou geometrii, je vrácena chyba "Geometry-empty"
+
+**Pouze první stav je validní, ostatní jsou brány jako nevalidní**
+```
 select validateGeom('POINT(1 1)'),'valid';
 select validateGeom('Point()'),'Parse error';
 select validateGeom('POINT(1 1 0 2 5)'),'Parse error';
 select validateGeom('POINT EMPTY'),'Geometry is empty';
+```
 
+### Validace Linie
+* Pokud je linie triviální pak je vždy validní
+* Pokud se geometrie protíná, pak není validní a  "Geometry is not simple"
+* Pokud má linie práznou geometrii, je vrácena chyba "Geometry-empty"
+* Pokud nemá linie zadané všechny body 2 souřadnicemi pak je geometrie nevalidní a dochází k chybě "Parse-error"
+* Pokud má linie zadané alespoň jeden bod 4+ souřadnicemi pak je geometrie nevalidní a dochází k chybě "Parse-error"
+
+**Pouze první stav je validní, ostatní jsou brány jako nevalidní**
+```
 select validateGeom('LINESTRING(0 0, 1 10 )'),'valid';
 select validateGeom('LINESTRING (10 10, 10 30, 20 20, 0 20)'),'Geometry is not simple';
 select validateGeom('LINESTRING EMPTY'),'Geometry is empty';
-
+select validateGeom('LINESTRING (10 10, 10 )'),'Parse error';
+select validateGeom('LINESTRING (10 10, 10 20 30 40)'),'Parse error';
+```
+### Validace Polygonu
+* Polygon je validní pouze pokud je uzavřený a neprotíná se
+* Polygon je validní i v případě, že má vnitřní hranici "díru" za předpoladu, že nedochází k dotyku/protnutí vnější a vnitřní hranice 
+* Pokud nemá polygon zadaný všechny body 2 souřadnicemi pak je geometrie nevalidní a dochází k chybě "Parse-error"
+* Pokud má polygon zadaný alespoň jeden bod 4+ souřadnicemi pak je geometrie nevalidní a dochází k chybě "Parse-error"
+* Pokud je polygon zadán méně než 4 body nebo není první a poslední bod stejnýpak je geometrie nevalidní a dochází k chybě "Parse-error"
+```
 select validateGeom('POLYGON ((30 10, 40 40, 20 40, 10 20, 30 10))'),'valid';
 select validateGeom('POLYGON ((35 10, 45 45, 15 40, 10 20, 35 10),(20 30, 35 35, 30 20, 20 30))'),'valid';
-
+```
+### Validace Multi-Geometrii a Kolekcí
+* Pro potřeby AMČR jsou při vstupu všechny multi-geometrie a kolekce označeny chybou "Geometry is multipart"
+```
 select validateGeom('MULTIPOINT ((10 40), (40 30), (20 20), (30 10))'),'Geometry is multipart';
 select validateGeom('MULTIPOINT (10 40, 40 30, 20 20, 30 10)'),'Geometry is multipart';
 select validateGeom('MULTILINESTRING ((10 10, 20 20, 10 40),(40 40, 30 30, 40 20, 30 10))'),'Geometry is multipart';
@@ -22,4 +58,4 @@ select validateGeom('MULTIPOLYGON (((40 40, 20 45, 45 30, 40 40)),((20 35, 10 30
 select validateGeom('GEOMETRYCOLLECTION (POINT (40 10),
 LINESTRING (10 10, 20 20, 10 40),
 POLYGON ((40 40, 20 45, 45 30, 40 40)))'),'Geometry is multipart';
-`
+```
