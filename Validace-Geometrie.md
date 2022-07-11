@@ -1,9 +1,24 @@
+## Požadavky na validaci geometrie
+1. Kontrolovat Self-intersection pro linii a polygon
+1. Kontrolovat Příliš krátké segmenty
+1. Zajistit uložení Polygonu pouze se třemi a více vertexy
+1. Zakazat: Null geometry
+1. Multipart feature nesmí být nikdy ze vstupu
 
-#Validace geometrie
+## Implementace
+1. Geometrie je na server AMČR posílán ve formátu e OGC Well-Known text "WKT"
+1. Nejprve je určen typ geometrie: "MULTI", "POINT", "LINIE","POLYGON"
+1. Pak je převedena [ST_GeomFromText](https://postgis.net/docs/ST_GeomFromText.html) WKT na interní formát Postgisu nad kterým je definováno SQL/MM API pro rychlou práci 
+1. Pokud dojde k chybě v převodu je propagována chyba "Parse error" (Pro AMČR prakticky pouze případy, kdy má geometrie málo nebo hodně souřadnic v rámci libovolného bodu)
+1. Proveden test validity geometrie, pokud není validní tak je propagována chyba "Not Valid" (Pro AMČR prakticky pouze případy, kdy se geometrie protíná)
+1 . Test zda je geometrie dle ["Simple feature specifikace"](https://postgis.net/docs/ST_IsSimple.html) (Pro AMČR prakticky pouze případy,kdy se geometrie protíná
 
 ## Sada testů/příkladů pro validaci geometrie
-
-
+### Validace přesnosti zadaných bodů
+* Pro geometrii S-JTSK se uvažuje minimálně 0.3m polohového vzdálenosti mezi dvěmy po sobě jdoucími body  
+* Pro geometrii WGS-84 se uvažuje minimálně 0.000001° polohového vzdálenosti mezi dvěmy po sobě jdoucími body  
+**Chyba typu "Min. length of line excessed" je použita pokud je vzdálenost mezi libovolnými dvěma po sobě jdoucími body menší**
+#Validace geometrie
 
 ### Validace Bodu
 * Samostatný bod je vždy validní
