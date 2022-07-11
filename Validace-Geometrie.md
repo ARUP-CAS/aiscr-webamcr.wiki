@@ -10,6 +10,7 @@
 1. Nejprve je určen **pomocný typ** geometrie: "MULTI", "POINT", "LINIE","POLYGON"
 1. Pak je převedena [ST_GeomFromText](https://postgis.net/docs/ST_GeomFromText.html) WKT na interní formát Postgisu nad kterým je definováno SQL/MM API pro rychlou práci 
 1. Pokud dojde k chybě v převodu je propagována chyba "Parse error" (Pro AMČR prakticky pouze případy, kdy má geometrie málo nebo hodně souřadnic v rámci libovolného bodu)
+1. Proveden [test](https://postgis.net/docs/ST_IsEmpty.html) zda geometrie není prázdný 
 1. Proveden test validity geometrie, pokud není validní tak je propagována chyba "Not Valid" (Pro AMČR prakticky pouze případy, kdy polygon nemá  min. 3 vertexy (4 body) nebo první a poslední bod není stejný)
 1 . Test zda je geometrie dle ["Simple feature specifikace"](https://postgis.net/docs/ST_IsSimple.html) (Pro AMČR prakticky pouze případy,kdy se geometrie protíná)
 1. Test [počtu geometrií](ST_NumGeometries) na vstupu, pokud je na vstupu Kolekce nebo jiná Multi-geometrie je vrácena chyba "Geometry is multipart"
