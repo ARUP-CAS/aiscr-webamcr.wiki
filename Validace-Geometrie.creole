@@ -1,10 +1,8 @@
 # Validace geometrie
 
 ## Sada testů/příkladů pro validaci geometrie
-### Validace přesnosti zadaných bodů
-* Pro geometrii S-JTSK se uvažuje minimálně 0.3m polohového vzdálenosti mezi dvěmy po sobě jdoucími body  
-* Pro geometrii WGS-84 se uvažuje minimálně 0.000001° polohového vzdálenosti mezi dvěmy po sobě jdoucími body  
-**Chyba typu "Min. length of line excessed" je použita pokud je vzdálenost mezi libovolnými dvěma po sobě jdoucími body menší**
+
+
 
 ### Validace Bodu
 * Samostatný bod je vždy validní
