@@ -6,6 +6,37 @@ Nastavit maximální přesnost pomocí přípustných řádů v daném souřadn�
     WGS-84 - 7 řádů
     S-JTSK - 2 řády
 
+## Databáze AMČR oblast dat
+
+* public.samostatny_nalez (geom:7 mist,geom_sjtsk:2 mista)
+* public.dokument_extra_data (geom:7 mist)
+* public.projekt (geom:7 mist)
+* public.pian (geom:7 mist,geom_sjtsk:2 mista)
+
+## Použitý mechanismus
+### Hlavní varianta uložení
+1. Přesnost zobrazených dat je stanovena zadáním, reálná geometrie pak může vzniknout pouze dvěma způsoby
+2. Při vytváření nebo editaci nové geometrie(pouze WGS-84, projektce je WorldMercator) vzniká v AMČR nejprve geometrie s vyšší přesností (přesnost datového typu double) v  externí komponentě [leaflet](https://leafletjs.com/), tato geometrie se vždy nejprve převede na geometrii s požadovanou přesností (zaokrouhlením na požadovaný počet platných číslic) a formátu [WKT](https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry)
+3. Jako navazující krok se provede transformace s WGS-84 do S-JTSK, tato transformace je přesná a rychlá a provede se přímo ve webovém prohlížeči.Transformovaná geometrie je též reprezentována ve formátu WKT a je zaokrouhledna na požadovaný počet míst.
+4. Při požadavku uložení fomuláře na uložení geometrie se z webového prohlížeče přímo posílají "hotové" WKT geometrie na AMČR server. Tyto geometrie se nejprve zvalidují a pokud jsou validní tak se jestě provede duplicitní zaokrouhlení a uložení do databáze.
+
+### Hlavní varianta čtení
+1. Data se z DB. čtou v "neomezené" přesnosti (tedy tak jak jsou uložena) a v tomto tvaru se též posílají ve formátu WKT na webového klienta
+2. Na webovém klientu se geometrická data nejprve zobrazí a pouze v případě, následné editace se zaokrouhlují.
+3. Daný mechanismus "nenicí" přesnost a topologii dat, která vznikla mimo AMČR
+
+### Alternativní varianta zápisu geometrie
+1. Dále je možné zadávat souřádnice geometrie (v současnosti pouze bod samostatného nálezu) přímo do textových polí pro s.s. WGS-84/S-JTSK.
+2. Tyto textová pole neumožnují zadání s vyšší přesností a provedou buďto přepis nebo oříznutí poslední číslice.  Pro S-JTSK souřadnici -690995.19 je pri vlozeni 2 primo za cislo 1 vytvořeno číslo -690995.12 nikoliv -690995.3 a při vložení 8 za 9 by došlo -690995.19 se číslice nezmění.
+3. Pokud uživatel zadá souřadnice ve WGS-84 o alternativní způsob zápisu geometie se nejedná. Pouze pokud uživatel zadá přímo souřadnice S-JTSK je automaticky zavolána konverze AMČR(proxi na služby INSPIRE ČÚZK) z S-JTSK do WGS-84. Po získání souřadnic WGS-84 se zobrazí na mapě AMČR pin. Pokud není dostupná služba ČÚZK provede se alternativní méne přesná transformace s upozorněním uživatele.
+4. Při následním ulžení geometrie do DB  se navíc posílá příznak, že geometrie vznikla transformací ze systemu S-JTSK "sjtsk" nebo nepřesnou transformací "sjtsk*".
+
+### Alternativní varianta čtení
+
+
+
+
+
 
 # Migrace presnosti pro stavajici DB
 Pro migraci presnosti stavajicich dat je pouzita funkce [ST_ReducePrecision](https://postgis.net/docs/ST_ReducePrecision.html).
