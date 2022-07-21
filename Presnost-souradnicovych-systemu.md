@@ -46,5 +46,16 @@ WHERE geom_sjtsk IS NOT NULL and st_astext(geom_sjtsk)<>st_astext(ST_ReducePreci
 SELECT st_astext(geom_sjtsk),ident_cely FROM public.samostatny_nalez  
 WHERE ST_IsValid(geom_sjtsk)='false'
 ```
-
-
+### Dokument 3D
+WGS-84:
+```
+--Vyhledat
+SELECT st_astext(geom) FROM public.dokument_extra_data  
+WHERE geom IS NOT NULL and st_astext(geom)<>st_astext(ST_ReducePrecision(geom,0.0000001));
+--Nahradit
+UPDATE public.dokument_extra_data  SET geom=ST_ReducePrecision(geom,0.0000001)
+WHERE geom IS NOT NULL and st_astext(geom)<>st_astext(ST_ReducePrecision(geom,0.0000001));
+--Kontrola
+SELECT st_astext(geom),id FROM public.dokument_extra_data  
+WHERE ST_IsValid(geom)='false';
+```
