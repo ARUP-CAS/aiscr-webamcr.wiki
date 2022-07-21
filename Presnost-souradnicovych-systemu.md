@@ -32,10 +32,8 @@ Nastavit maximální přesnost pomocí přípustných řádů v daném souřadn�
 4. Při následním ulžení geometrie do DB  se navíc posílá příznak, že geometrie vznikla transformací ze systemu S-JTSK "sjtsk" nebo nepřesnou transformací "sjtsk*".
 
 ### Alternativní varianta čtení
-
-
-
-
+1. Pokud geometrie má v DB příznak geom. systému na "sjtsk" nebo "sjtsk*" tak se uživately zobrazí jako defaultní zobrazení "S-JTSK"
+2. Informace o přesnosti transformace se na klientu nezobrazují, ale dále se používají, při změněn negeometrických atributů,  pro daný záznam.
 
 
 # Migrace presnosti pro stavajici DB
