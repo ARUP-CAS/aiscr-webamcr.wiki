@@ -59,3 +59,62 @@ WHERE geom IS NOT NULL and st_astext(geom)<>st_astext(ST_ReducePrecision(geom,0.
 SELECT st_astext(geom),id FROM public.dokument_extra_data  
 WHERE ST_IsValid(geom)='false';
 ```
+
+### Projekt
+WGS-84:
+```
+--Vyhledat
+SELECT count(*) FROM public.projekt  
+WHERE geom IS NOT NULL and st_astext(geom)<>st_astext(ST_ReducePrecision(geom,0.0000001));
+--Nahradit
+UPDATE public.projekt  SET geom=ST_ReducePrecision(geom,0.0000001)
+WHERE geom IS NOT NULL and st_astext(geom)<>st_astext(ST_ReducePrecision(geom,0.0000001));
+--Kontrola
+SELECT st_astext(geom),id FROM public.projekt  
+WHERE ST_IsValid(geom)='false';
+```
+
+### Pian
+WGS-84:
+```
+--Vyhledat soucasne chyby geometrie
+SELECT count(*) FROM public.pian  
+WHERE geom IS NOT NULL and ST_IsValid(geom)<>'true';
+--Upravit soucasne chyby geometrie
+UPDATE public.pian  SET geom=st_makeValid(geom)
+WHERE geom IS NOT NULL and ST_IsValid(geom)<>'true';
+
+--Vyhledat
+SELECT count(*) FROM public.pian  
+WHERE geom IS NOT NULL and st_astext(geom)<>st_astext(ST_ReducePrecision(geom,0.0000001));
+--Nahradit
+UPDATE public.pian  SET geom=ST_ReducePrecision(geom,0.0000001)
+WHERE geom IS NOT NULL and st_astext(geom)<>st_astext(ST_ReducePrecision(geom,0.0000001));
+--Kontrola
+SELECT st_astext(geom),id FROM public.pian  
+WHERE ST_IsValid(geom)<>'true';
+```
+
+
+
+
+
+S-JTSK
+```
+--Vyhledat soucasne chyby geometrie
+SELECT count(*) FROM public.pian  
+WHERE geom_sjtsk IS NOT NULL and ST_IsValid(geom_sjtsk)<>'true';
+--Upravit soucasne chyby geometrie
+UPDATE public.pian  SET geom=st_makeValid(geom_sjtsk)
+WHERE geom_sjtsk IS NOT NULL and ST_IsValid(geom_sjtsk)<>'true';
+--Vyhledat
+SELECT st_astext(geom_sjtsk) FROM public.pian  
+WHERE geom_sjtsk IS NOT NULL and st_astext(geom_sjtsk)<>st_astext(ST_ReducePrecision(geom_sjtsk,0.01));
+--Nahradit
+UPDATE public.pian  SET geom_sjtsk=ST_ReducePrecision(geom_sjtsk,0.01)
+WHERE geom_sjtsk IS NOT NULL and st_astext(geom_sjtsk)<>st_astext(ST_ReducePrecision(geom_sjtsk,0.01));
+--Kontrola
+SELECT st_astext(geom_sjtsk),ident_cely FROM public.pian  
+WHERE ST_IsValid(geom_sjtsk)<>'true';
+```
+
