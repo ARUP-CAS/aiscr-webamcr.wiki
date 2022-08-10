@@ -79,6 +79,7 @@ POLYGON ((40 40, 20 45, 45 30, 40 40)))'),'Geometry is multipart';
 ```
 ## Rychla kontrola validity v databazi
 ### Validace Pian
+```
 --WGS-84
 SELECT id, validateGeom(st_astext(geom)),st_astext(geom) FROM public.pian  
 WHERE geom IS NOT NULL AND validateGeom(st_astext(geom))<>'valid'
