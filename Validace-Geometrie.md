@@ -78,12 +78,11 @@ LINESTRING (10 10, 20 20, 10 40),
 POLYGON ((40 40, 20 45, 45 30, 40 40)))'),'Geometry is multipart';
 ```
 ## Rychla kontrola validity v databazi
-### Validace Samostatneho Nalezu
-```
+### Validace Pian
 --WGS-84
-SELECT id, validateGeom(st_astext(geom)),st_astext(geom) FROM public.samostatny_nalez  
-WHERE geom IS NOT NULL AND validateGeom(st_astext(geom))<>'valid';
+SELECT id, validateGeom(st_astext(geom)),st_astext(geom) FROM public.pian  
+WHERE geom IS NOT NULL AND validateGeom(st_astext(geom))<>'valid'
 --S-JTSK
-SELECT id, validateGeom(st_astext(geom)),st_astext(geom_sjtsk) FROM public.samostatny_nalez  
+SELECT id, validateGeom(st_astext(geom_sjtsk)),st_astext(geom_sjtsk) FROM public.pian  
 WHERE geom_sjtsk IS NOT NULL AND validateGeom(st_astext(geom_sjtsk))<>'valid';
 ```
