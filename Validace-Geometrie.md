@@ -86,4 +86,9 @@ WHERE geom IS NOT NULL AND validateGeom(st_astext(geom))<>'valid'
 --S-JTSK
 SELECT id, validateGeom(st_astext(geom_sjtsk)),st_astext(geom_sjtsk) FROM public.pian  
 WHERE geom_sjtsk IS NOT NULL AND validateGeom(st_astext(geom_sjtsk))<>'valid';
+--statistika
+SELECT validateGeom(st_astext(geom)), COUNT(*) FROM public.pian  
+WHERE geom IS NOT NULL AND validateGeom(st_astext(geom))<>'valid'
+GROUP BY validateGeom(st_astext(geom))
 ```
+![obrazek](https://user-images.githubusercontent.com/77389730/183938549-e5eabf20-e2db-4564-b621-e62113534293.png)
