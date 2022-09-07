@@ -85,3 +85,8 @@ Kazdy zaznam ma prideleny ident_cely na zaklade svojej logiky.
 * Priklad: "ADB-PRAH43-000012-V0001"
 * Pri prekroceni maxima VB u adb (9999) sa zobrazi chybova hlaska na webe
 * Kod: `webclient/adb/models.py/get_vyskovy_bod`
+# Uzivatel
+## Ident cely
+* Prideluje sa pre uzivatel
+* Logika slozeni je: ident_cely "U" + poradove cislo vyskoveho bodu per uzivatel doplnene na 6 cislice nulami
+* Kod: `webclient/uzivatel/signals.py/create_ident_cely`
