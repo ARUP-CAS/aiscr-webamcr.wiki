@@ -1,5 +1,5 @@
 * Administrace se nacházi na url /admin.
-* Obsahuje 6 položek:
+* Obsahuje 8 položek:
 1. Skupiny
 2. Heslar
 3. Historie vazby
@@ -7,6 +7,7 @@
 5. Oznamovatele
 6. Users
 7. Rosetta (Tralsations)
+8. Odstavky systemu
 
 ## Skupiny
 - Obsahují hlavní role, které múžou být přirazeny uživately
@@ -46,3 +47,12 @@
 - část aplikace obsahuje 1 soubor pro každý jazyk aplikace
 - po kliknutí na soubor jazyku se zobrazí editovací tabulka v který je možné editovat preklad
 - po uložení prekladu se automaticky pregenurujou soubory pro překlad, které používa aplikace
+
+## Odstavky systemu
+- obsahuji planovane a historicke odstavky systemu
+- zaznam obsahuje:
+    - od kdy se ma zobrazovat informativni hlaska na portalu
+    - na kdy je odstavka planovana (hodinu pred ni se zakaze prihlasovani(text je nastavovan v Translations) a zacne uzivatele automaticky odhlasovat)
+    - status jestli je odstavka aktivni/neaktivni
+    - en a cs texty pro zobrazeni prihlasenemu uzivateli
+    - en a cs texty v pripade odstavky pro login page a pro oznameni samostatne
