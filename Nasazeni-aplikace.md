@@ -10,6 +10,8 @@
 * pripadne je mozne message soubory nakopirovat do `/var/lib/docker/volumes/<container_name>_locale_data/_data/`
 ## deploy.sh:
 * Udela pull dev branche
+* Skontroluje ci bezi container s nginx proxy
+** pokud nebezi, tak spusti docker-production-proxy
 * Spusti docker-production
 
 # Nasazeni do produkce:
