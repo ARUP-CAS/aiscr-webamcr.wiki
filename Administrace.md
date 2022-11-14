@@ -56,3 +56,12 @@
     - status jestli je odstavka aktivni/neaktivni
     - en a cs texty pro zobrazeni prihlasenemu uzivateli
     - en a cs texty v pripade odstavky pro login page a pro oznameni samostatne
+
+## Generování oprávnění
+
+Generování oprávnění je potřeba provést následujícími příkazy:
+
+- ` python3 manage.py update_permissions --apps auth `
+- ` python3 manage.py update_permissions --apps dokument `
+- ` python3 manage.py update_permissions --apps heslar `
+- ` python3 manage.py update_permissions --apps uzivatel `
