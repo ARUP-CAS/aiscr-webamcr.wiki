@@ -15,4 +15,19 @@ PUT /amcr
 }
 ```
 
-Dále je nutné vytvořit roli `amcr` a uživatele `amcr` a nastavit mu stejné heslo jako v konfiguračním souboru `logstash.conf`.
+Dále je nutné vytvořit roli `amcr` a uživatele `amcr` a nastavit mu stejné heslo jako v konfiguračním souboru `logstash.conf`. To je možné přes rozhraní systému Kibana
+
+## Vyčištění databáze
+
+Pokud je v databázi příliš mnoho záznamů, je možné uvolnit místo smazáním všech záznamů s úrovní DEBUG.
+
+```
+POST /amcr/_delete_by_query
+{
+  "query": { 
+    "term": {
+      "level.keyword": "DEBUG"
+    }
+  }
+}
+```
