@@ -7,13 +7,13 @@ Aktuálně nasazená verze aplikace je vždy uvedena v jejím zápatí.
 _Popis změn byl zaveden od verze 1.2.0. Předchozí informace budou postupně doplněny zpětně._
 
 # v1.2.0
-## Hlavní změny
+**Hlavní změny**
 * #3013 - Uživatel má nyní možnost ve správě svého účtu požádat o jeho odstranění. V případě, že účet nemůže být z technických důvodů zcela odstraněn, dojde k pseudonymizaci. O vypořádání je uživatel vždy informován emailem.
 * #3068 - Nově je možné hromadně vracet odeslané dokumenty napojené na konkrétní archeologický záznam.
 * #975 - Archiváři nově mají možnost přímo stahovat starší verze záznamů a souborů z dostupné v repozitáři Fedora. Možnost je dostupná v přes historii každého záznamu.
 * #3284 - Uživatelé mají v menu projektu nově možnost požádat o jeho zrušení v případech, kdy není možné navrhnout projekt ke zrušení běžným způsobem (jde např. o již zahájené projekty). Případné zrušení vždy předem vyhodnotí archivář a uživatele informuje o dalším postupu.
 
-## Úpravy chování
+**Úpravy chování**
 * #2854 - Při aktualizaci záznamů v repozitáři Fedora nyní dochází k uložení uživatele provádějícího změnu.
 * #3218 - Došlo k optimalizaci přidělování ID pro uživatele, osoby, organizace a hesla v souvislosti s přípravou funkce pro hromadné importy.
 * #3129, 3348 - Komplexní úprava buildování docker images a pročištění repozitáře od zastaralých skriptů.
@@ -21,7 +21,7 @@ _Popis změn byl zaveden od verze 1.2.0. Předchozí informace budou postupně d
 * #3392 - Nastavení systémových oprávnění je nově spravováno v repozitáři kódu a dochází k jeho automatickému načtení při startu aplikace. Byla zavedena automatická kontrola pokrytí všech URL adres.
 * #3293 - Potvrzení o zrušení projektu je nově odesíláno i při automatickém zrušení starých nepřihlášených projektů.
 
-## Opravy
+**Opravy**
 * #3497 - Byl odstraněn chybový stav, kdy se při zápisu oznámení vytvořila prázdná transakce.
 * #3495 - Byla odstraněn problém s uzavíráním projektu, kdy uživatel chce uzavřít projekt s navázanou akcí ve stavu AZ2 a tato akce má připojený dokument ve stavu D1.
 * #3481 - Byla opravena chyba výpisu, kdy byly u akcí chybně uváděny údaje o odložení či nahrazení NZ.
@@ -41,7 +41,7 @@ _Popis změn byl zaveden od verze 1.2.0. Předchozí informace budou postupně d
 * #3252 - Byly odstraněny chyby chování okna pro výběr připojených záznamů.
 * #3250 - Byly ošetřeny některé neodchycené výjimky při chybějících návratových hodnotách.
 
-## Ostatní
+**Ostatní**
 * #3462 - Byla odhalena chyba ve volání fcr:versions repozitáře Fedora. Dočasně došlo k deaktivaci cache pro nastavení efektivních oprávnění, a to do doby vyřešení problému na straně Fedory.
 * #3291 - Byla upravena interní skladba adresářů používaných při administraci aplikace.
 * #3290 - Byla upraveno používání emailového serveru pro zajištění lepší stability a monitoringu odeslání zpráv.
