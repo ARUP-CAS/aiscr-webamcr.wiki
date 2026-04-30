@@ -6,6 +6,48 @@ Aktuálně nasazená verze aplikace je vždy uvedena v jejím zápatí.
 
 _Popis změn byl zaveden od verze 1.2.0. Předchozí informace budou postupně doplněny zpětně._
 
+# v1.3.0
+**Hlavní změny**
+* #2065 - Byla nasazena nová verze Bootstrap v5, zaveden nový design přihlašovací stránky a odvozených stránek a revidováno responsivní chování aplikace.
+* #3699 - Záznamy nově obsahují informace o důvodech posledního vrácení stavu záznamu, pokud nedošlo k jejich vypořádání.
+* #3565 - Tabulka s výběrem projektů nově obsahuje sloupec Oznamovatel (viditelnost údajů se řídí oprávněními uživatele). Sloupec je třeba si aktivovat v nastavení zobrazení.
+* #3249 - Při provedení konkurenčních úprav nad jedním záznamem je nyní uživatel upozorněn na změny provedené jiným uživatelem a je vynuceno zahájení zápisu nad správnou verzí záznamu.
+* #2722 - Nově lze vyhledávat v poznámce v historii záznamů, a to jak přímo, tak nepřímo při hledání dočasných ID pomocí filtrace v poli ID. Nově též bylo přidáno automatické přesměrování pro dočasná ID v adresách https://amcr.aiscr.cz/id/xxx - tyto odkazy tak lze používat jako plně stabilní URL adresy záznamů v AMČR.
+* #3136 - Na emaily amcr@arup.cas.cz a amcr@arub.cz jsou nově zasílána upozornění o nevypořádaných akcích čekajících déle než 90 dní od posledního odeslání k archivaci.
+
+**Úpravy chování**
+* #3657 - Fedora nově ukládá reference mezi kontejnery jako vazby místo prostých řetězců.
+* #3526 - Úprava a zpřehlednění rozložení menu v administraci.
+* #3504 - Nově je možné zastavit upload souborů v průběhu nahrávání.
+* #3694 - Doplněno chybějící ověření závislostí při změně typu projektu - nově není možné typ změnit, pokud projekt obsahuje nepodporované vazby.
+* #3507 - Do administrace doplněno sledování logu emailové komunikace a možnost odeslání testovacího emailu, který se odesílá automaticky též při novém nasazení aplikace.
+
+**Opravy**
+* #3853 - Oprava neodchycené chyby při konfliktu úprav PIAN.
+* #3849 - Oprava chyby ověření uživatele při použití více oken a přihlášení při zápisu oznámení.
+* #3800 - Oprava problému s načítáním fontů.
+* #3732 - Oprava ověření cross-origin pro OpenStreetMaps.
+* #3731 - Oprava validace při práci s dokumentačními jednotkami ve více oknech.
+* #3525 - Ošetřena možnost práce s nevalidní geometrií PIAN pocházející ze starších dat.
+* #3544 - Opraveno logování výjimek pro reCaptcha.
+* #3522 - Opraveny textace tooltipů pro nástroje vyhledávání v mapě.
+* #3485 - Do navigace v technické dokumentaci byly zařazeny původně osiřelé stránky.
+* #2949 - Oprava déle evidované chyby při odebírání vybraných hodnot z asynchronních seznamů.
+* #3477 - Opravena chyba při deaktivaci právě přihlášeného uživatele administrátorem.
+* #3850 - Opravena chyba způsobující absenci údaje o počtu stran u automaticky generovaných dokumentů.
+* #3823 - Ošetřena výjimka při výpadku komunikace s repozitářem a doplněn monitoring interní komunikace přes DNS.
+* #3503 - Odstraněna nekonzistence při mazání dat z nedokončených oznámení nových projektů.
+
+**Ostatní**
+* #715 - Bylo provedeno ladění některých překladů a textace emailů.
+* #3484 - Nastavena nová pre-commit pravidla a funkce pro správu kódu a generování dokumentace.
+* #3430 - Pro správu JavaScript knihoven je nově používán registr npm. Došlo k revizi a aktualizaci všech použitých knihoven. Byla též zavedena lepší automatická aktualizace Docker images a automatická aktualizace související dokumentace.
+* #943 - Byla významně rozšířena, revidována a doplněna dokumentace kódu a odvozená technická dokumentace.
+* #3581 - Databáze sloužící jako index Fedory byla převedená z kontejneru do trvalého svazku.
+* #3290 - Byla zavedena lokální emailová fronta pro lepší monitoring a stabilitu emailové komunikace v aplikaci.
+* #3463 - Nastaven nový způsob komunikace mezi kontejnery v rámci Docker obcházející DNS.
+* #3185 - Doplnění chybějících zálohování pro logy některých systémových komponent.
+
 # v1.2.0
 **Hlavní změny**
 * #3013 - Uživatel má nyní možnost ve správě svého účtu požádat o jeho odstranění. V případě, že účet nemůže být z technických důvodů zcela odstraněn, dojde k pseudonymizaci. O vypořádání je uživatel vždy informován emailem.
