@@ -6,6 +6,14 @@ Aktuálně nasazená verze aplikace je vždy uvedena v jejím zápatí.
 
 _Popis změn byl zaveden od verze 1.2.0. Předchozí informace budou postupně doplněny zpětně._
 
+# v1.3.1
+**Opravy**
+* #3906 - Odstraněn problém, kdy při kopírování záznamu v PAS došlo k replikaci IGSN.
+* #3904 - Opraveny problémy s PDF přílohami automatických emailů.
+* #3902 - Opraven problém s deduplikací výsledků před zobrazením výsledků filtrace.
+* #3907 - Opravena chyba validace při archivaci záznamů v PAS, která způsobovala falešně pozitivní hlášky o existenci právě zapisovaného IGSN.
+* #3897 - Opravena možnost aktivace dark mode pro účely testování před uvedením do produkce.
+
 # v1.3.0
 **Hlavní změny**
 * #2065 - Byla nasazena nová verze Bootstrap v5, zaveden nový design přihlašovací stránky a odvozených stránek a revidováno responsivní chování aplikace.
