@@ -13,6 +13,7 @@ _Popis změn byl zaveden od verze 1.2.0. Předchozí informace budou postupně d
 * #3902 - Opraven problém s deduplikací výsledků před zobrazením výsledků filtrace.
 * #3907 - Opravena chyba validace při archivaci záznamů v PAS, která způsobovala falešně pozitivní hlášky o existenci právě zapisovaného IGSN.
 * #3897 - Opravena možnost aktivace dark mode pro účely testování před uvedením do produkce.
+* #3918 - Vyřešení problému s chybějícími daty v exportech.
 
 # v1.3.0
 **Hlavní změny**
