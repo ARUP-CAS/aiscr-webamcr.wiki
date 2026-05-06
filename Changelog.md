@@ -6,6 +6,17 @@ Aktuálně nasazená verze aplikace je vždy uvedena v jejím zápatí.
 
 _Popis změn byl zaveden od verze 1.2.0. Předchozí informace budou postupně doplněny zpětně._
 
+# v1.3.2
+**Opravy**
+* #3913 - Drobné optimalizace logování a výjimek.
+* #3915 - Doplněno odchycení chyby při smazání kopírovaného záznamu v PAS před uložením nové verze (uživateli je vráceno 404).
+* #3916 - Opravena chyba, která způsobila zablokování možnosti vytvořit nový záznam o nálezu v PAS / projektové akce po opakovaném smazání a obnovení posledního záznamu u projektu.
+* #3917 - Opravena chyba zobrazení při výběru licence.
+* #3923 - Přidáno správné odchycení chyby při zadávání katastru v oznámení.
+
+**Ostatní**
+* #3900 - Optimalizace nastavení zdrojů pro Elasticsearch, aby nedocházelo k přetečení paměti.
+
 # v1.3.1
 **Opravy**
 * #3906 - Odstraněn problém, kdy při kopírování záznamu v PAS došlo k replikaci IGSN.
